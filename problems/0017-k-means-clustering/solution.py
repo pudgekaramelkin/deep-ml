@@ -18,3 +18,18 @@ def k_means_clustering(points: list[tuple[float, ...]], k: int, initial_centroid
 
     
     return [tuple(value) for value in initial_centroids.tolist()]
+
+from sklearn.cluster import KMeans
+
+def k_means_clustering_sklearn(points, k, initial_centroids, max_iterations):
+    model = KMeans(
+        n_clusters=k,
+        init=np.asarray(initial_centroids, dtype=float),
+        max_iter=max_iterations,
+        n_init=1,
+        algorithm="lloyd"
+    )
+
+    model.fit(points)
+
+    return [tuple(value) for value in model.cluster_centers_.tolist()]
