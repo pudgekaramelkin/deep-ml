@@ -38,3 +38,23 @@ def pegasos_kernel_svm(data: np.ndarray, labels: np.ndarray, kernel='linear', la
                 bias += eta * labels[i]
     
     return (alphas, bias)
+
+from sklearn.svm import SVC
+
+def pegasos_kernel_svm_sklearn(
+    data, labels, kernel='linear',
+    lambda_val=0.01, iterations=100, sigma=1.0
+):
+    model = SVC(
+        C=1 / (len(data) * lambda_val),
+        kernel=kernel,
+        gamma=1 / (2 * sigma ** 2),
+        max_iter=iterations
+    )
+
+    model.fit(data, labels)
+
+    alphas = np.zeros(len(data))
+    alphas[model.support_] = np.abs(model.dual_coef_[0])
+
+    return alphas, float(model.intercept_[0])
