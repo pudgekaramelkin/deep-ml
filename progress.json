@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T14:30:04.503Z",
+  "generated_at": "2026-12-06T14:30:36.150Z",
   "items": {
     "problem:22": {
       "kind": "problem",
@@ -504,9 +504,9 @@
       "url": "https://www.deep-ml.com/problems/1229",
       "path": "problems/1229-binary-cross-entropy-from-logits",
       "first_solved_at": "2026-11-29T13:11:11.541Z",
-      "last_pushed_at": "2026-11-29T13:11:11.541Z",
+      "last_pushed_at": "2026-12-06T14:30:35.502Z",
       "language": "python",
-      "lines": 10
+      "lines": 17
     },
     "problem:173": {
       "kind": "problem",
