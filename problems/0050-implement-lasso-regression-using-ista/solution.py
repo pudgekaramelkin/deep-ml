@@ -60,3 +60,19 @@ def l1_regularization_gradient_descent(X: np.ndarray, y: np.ndarray, alpha: floa
             break
     
     return (weights, bias)
+
+from sklearn.linear_model import Lasso
+
+def l1_regularization_gradient_descent_sklearn(
+    X, y, alpha=0.1, learning_rate=0.01,
+    max_iter=1000, tol=1e-4
+):
+    model = Lasso(
+        alpha=alpha,
+        max_iter=max_iter,
+        tol=tol
+    )
+
+    model.fit(X, y)
+
+    return model.coef_, model.intercept_
