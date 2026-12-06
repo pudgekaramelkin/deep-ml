@@ -1,15 +1,11 @@
-import numpy as np 
+import numpy as np
 
 def confusion_matrix(data):
-    data = np.asarray(data)
+    data = np.asarray(data).reshape(-1, 2)
+    combinations = np.array([[1, 1], [1, 0], [0, 1], [0, 0]])
 
-    result = np.zeros((2, 2), dtype=np.int64)
+    matches = data[:, np.newaxis, :] == combinations[np.newaxis, :, :]
+    matches = np.all(matches, axis=-1)
+    counts = np.sum(matches, axis=0)
 
-    tp = np.sum(np.all(data == [1, 1], axis=1), axis=0)
-    tn = np.sum(np.all(data == [0, 0], axis=1), axis=0)
-    fp = np.sum(np.all(data == [0, 1], axis=1), axis=0)
-    fn = np.sum(np.all(data == [1, 0], axis=1), axis=0)
-
-    result = [[tp, fn], [fp, tn]]
-
-    return list(result)
+    return counts.reshape(2, 2).tolist()
