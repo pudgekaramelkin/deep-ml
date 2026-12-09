@@ -27,6 +27,11 @@ def single_neuron_forward_torch(x):
     Returns:
         Python float, the neuron output.
     """
-    # TODO: build nn.Linear(3, 1), set fixed weight/bias under no_grad, return float output
-    pass
+    x = torch.asarray(x)
+    layer = nn.Linear(3, 1)
+    with torch.no_grad():
+        layer.weight.copy_(torch.tensor([[0.5, -0.2, 0.3]]))
+        layer.bias.copy_(torch.tensor([0.1]))
+    result = layer(x)
 
+    return result.item()
